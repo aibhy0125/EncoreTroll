@@ -33,8 +33,12 @@ bool makeDirs(const std::string &path) {
             if (!cur.empty() && cur.back() != '/') cur += '/';
             cur += part;
             if (mkdir(cur.c_str(), 0755) && errno != EEXIST) return false;
+            // stat (not lstat): destination paths legitimately pass through
+            // symlinked system dirs (/var -> /private/var on macOS/iOS).
+            // Symlinks inside the archive are separately checked to point
+            // back inside the destination (safeLinkTarget).
             struct stat st;
-            if (lstat(cur.c_str(), &st) || !S_ISDIR(st.st_mode)) return false;
+            if (stat(cur.c_str(), &st) || !S_ISDIR(st.st_mode)) return false;
         }
         if (slash == std::string::npos) break;
         i = slash + 1;

@@ -1,6 +1,6 @@
 #!/bin/bash
 # Builds and runs the unzip test with a synthetic IPA-like zip.
-set -euo pipefail
+set -euxo pipefail
 cd "$(dirname "$0")/.."
 WORK="$(mktemp -d)"
 trap 'rm -rf "$WORK"' EXIT
