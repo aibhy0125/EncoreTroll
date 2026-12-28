@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<!-- TrollStore entitlements for the app: unsandboxed, and allowed to spawn
+     the bundled helper as root via persona. Deliberately avoids the banned
+     unsigned-code entitlements (get-task-allow, run-unsigned-code,
+     com.apple.private.skip-library-validation, dynamic-codesigning). -->
+<plist version="1.0">
+<dict>
+	<key>platform-application</key>
+	<true/>
+	<key>com.apple.private.security.no-sandbox</key>
+	<true/>
+	<key>com.apple.private.persona-mgmt</key>
+	<true/>
+	<key>com.apple.private.security.storage.AppDataContainers</key>
+	<true/>
+	<key>com.apple.private.security.storage.AppBundles</key>
+	<true/>
+</dict>
+</plist>
