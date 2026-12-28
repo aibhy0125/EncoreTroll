@@ -1,0 +1,57 @@
+name: 构建 EncoreTroll.tipa
+
+on:
+  push:
+    branches: [main]
+    tags: ["v*"]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: macos-14
+    steps:
+      - name: 拉取代码
+        uses: actions/checkout@v4
+
+      - name: 显示工具链版本（排查问题用）
+        run: |
+          sw_vers
+          xcodebuild -version
+          xcrun --sdk iphoneos --show-sdk-path
+
+      - name: 缓存 Encore-Lite 资源与 ldid 源码
+        uses: actions/cache@v4
+        with:
+          path: |
+            build/EncoreResources
+            build/ldid-src
+          key: encore-resources-${{ hashFiles('scripts/fetch-resources.sh', 'build.sh') }}
+
+      - name: 安装宿主机 ldid
+        run: brew install ldid
+
+      - name: 运行解包模块测试
+        run: bash tests/run_unzip_test.sh
+
+      - name: 编译并打包
+        run: bash build.sh
+
+      - name: 上传构建产物（Actions 页面下载）
+        uses: actions/upload-artifact@v4
+        with:
+          name: EncoreTroll-tipa
+          path: dist/EncoreTroll.tipa
+          if-no-files-found: error
+
+      - name: 打标签时发布到 Release
+        if: startsWith(github.ref, 'refs/tags/v')
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release create "$GITHUB_REF_NAME" dist/EncoreTroll.tipa \
+            --title "EncoreTroll $GITHUB_REF_NAME" \
+            --notes "用巨魔（TrollStore）安装 EncoreTroll.tipa 即可。用法与限制见 README。" \
+            || gh release upload "$GITHUB_REF_NAME" dist/EncoreTroll.tipa --clobber
