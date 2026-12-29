@@ -128,3 +128,5 @@ build.sh        macOS 构建脚本（本地与 CI 共用）
   构建时从源码编译。
 - root helper 的启动方式参考 TrollStore 的 TSUtil（persona spawn）。
 - 与 Apple 及各 App 开发者无关。
+
+> 构建说明：GitHub Actions 使用 `macos-latest` 机器；若排队超时被取消，重新运行工作流即可。
