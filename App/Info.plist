@@ -5,7 +5,7 @@
 	<key>CFBundleDevelopmentRegion</key>
 	<string>zh-Hans</string>
 	<key>CFBundleDisplayName</key>
-	<string>Encore 转换</string>
+	<string>EncoreTroll</string>
 	<key>CFBundleExecutable</key>
 	<string>EncoreTroll</string>
 	<key>CFBundleIdentifier</key>
