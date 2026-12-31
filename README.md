@@ -1,6 +1,8 @@
 # EncoreTroll（巨魔版转换 App）
 
-[![构建](https://github.com/kuma-zen/EncoreTroll/actions/workflows/build.yml/badge.svg)](https://github.com/kuma-zen/EncoreTroll/actions/workflows/build.yml)
+[![构建](https://github.com/aibhy0125/EncoreTroll/actions/workflows/build.yml/badge.svg)](https://github.com/aibhy0125/EncoreTroll/actions/workflows/build.yml)
+
+> 本项目 fork 自原作者 [kuma-zen/EncoreTroll](https://github.com/kuma-zen/EncoreTroll)，兼容库来自 [px86-dev/Encore-Lite](https://github.com/px86-dev/Encore-Lite)，感谢原作者。
 
 把**已解密、要求 iOS 17/18 的 IPA** 转换成本机 iOS 16 能运行的版本，
 **全程在手机上完成，不需要越狱**。转换器本身用巨魔（TrollStore）安装，
