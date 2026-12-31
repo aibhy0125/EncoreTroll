@@ -47,7 +47,7 @@ fi
 git -C "$BUILD/ldid-src" checkout --quiet "$LDID_COMMIT"
 echo "编译 ldid（arm64 iOS）…"
 clang++ -arch arm64 -isysroot "$SDK" -miphoneos-version-min=16.0 -O2 \
-    -DLDID_NOSMIME -DLDID_NOPLIST \
+    -DLDID_NOSMIME -DLDID_NOPLIST -DLDID_NOFLAGT \
     "$BUILD/ldid-src/ldid.cpp" -framework CoreFoundation \
     -o "$APP/ldid"
 
