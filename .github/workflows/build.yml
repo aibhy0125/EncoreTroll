@@ -31,7 +31,9 @@ jobs:
           key: encore-resources-${{ hashFiles('scripts/fetch-resources.sh', 'build.sh') }}
 
       - name: 安装宿主机 ldid
-        run: brew install ldid
+        run: |
+          brew unlink openssl@1.1 || true
+          brew install ldid
 
       - name: 运行解包模块测试
         run: bash tests/run_unzip_test.sh
