@@ -5,10 +5,10 @@
 set -euo pipefail
 
 OUT="${1:?usage: fetch-resources.sh <output-dir>}"
-VERSION="0.6.8"
+VERSION="0.6.9"
 DEB="dev.px86.encore-lite_${VERSION}_iphoneos-arm64.deb"
 URL="https://repo.px86.dev/debs/${DEB}"
-SHA256="74afa40d26cca83a2ee459f7f8e73c680d324872d18d5c296486220fc9dd1ac0"
+SHA256="c0743c684e878d98e58ea0a0ce28cab95ea25846aa0ae942a0e8730f275c55f9"
 
 WORK="$(mktemp -d)"
 trap 'rm -rf "$WORK"' EXIT
