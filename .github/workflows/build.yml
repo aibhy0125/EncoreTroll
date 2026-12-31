@@ -32,8 +32,9 @@ jobs:
 
       - name: 安装宿主机 ldid
         run: |
-          brew unlink openssl@1.1 || true
-          brew install ldid
+          rm -f /usr/local/bin/openssl
+          brew install ldid || true
+          command -v ldid
 
       - name: 运行解包模块测试
         run: bash tests/run_unzip_test.sh
